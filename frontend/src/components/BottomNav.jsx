@@ -1,53 +1,21 @@
-import React from 'react';
-import { Home, Film, Tv, Sparkles, Clock, Layers } from 'lucide-react';
+import { TABS } from '../lib/tabs';
 
+const label = (id, t) => (id === 'all' ? t.home : id === 'kdrama' ? t.kdramaShort : t[id]);
+
+/** Red strip: down the side on desktop, along the bottom on phones. */
 export default function BottomNav({ activeTab, setActiveTab, t }) {
-    const tabs = [
-        { id: 'all', label: t?.all || 'الرئيسية', icon: Home },
-        { id: 'movies', label: t?.movies || 'أفلام', icon: Film },
-        { id: 'series', label: t?.series || 'مسلسلات', icon: Tv },
-        { id: 'kdrama', label: t?.kdramaBadge || 'كوري', icon: Sparkles },
-        { id: 'anime', label: t?.anime || 'أنمي', icon: Layers },
-        { id: 'history', label: t?.history || 'السجل', icon: Clock },
-    ];
-
-    return (
-        <div className="sm:hidden fixed bottom-0 inset-x-0 bg-[#0c0c0e]/95 backdrop-blur-2xl border-t border-white/10 z-50 px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_30px_rgba(0,0,0,0.8)] select-none">
-            {tabs.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = activeTab === tab.id;
-
-                return (
-                    <button
-                        key={tab.id}
-                        onClick={() => {
-                            setActiveTab(tab.id);
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        className={`flex flex-col items-center justify-center gap-1 py-1 px-2.5 rounded-xl transition-all duration-200 active:scale-90 relative ${
-                            isActive 
-                                ? 'text-red-500 font-bold' 
-                                : 'text-gray-400 hover:text-gray-200'
-                        }`}
-                    >
-                        <div className={`relative p-1 rounded-lg transition-colors ${
-                            isActive ? 'bg-red-500/15' : 'bg-transparent'
-                        }`}>
-                            <Icon 
-                                size={19} 
-                                className={`transition-transform duration-200 ${isActive ? 'scale-110 text-red-500 stroke-[2.5]' : 'stroke-[1.75]'}`} 
-                            />
-                        </div>
-                        <span className="text-[10px] tracking-tight leading-none">
-                            {tab.label}
-                        </span>
-
-                        {isActive && (
-                            <span className="w-1 h-1 rounded-full bg-red-500 absolute -bottom-0.5" />
-                        )}
-                    </button>
-                );
-            })}
-        </div>
-    );
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-40 flex bg-velvet pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:inset-y-0 md:start-0 md:w-24 md:flex-col md:justify-center md:gap-1 md:p-2">
+      {TABS.map(({ id, icon: Icon }) => {
+        const active = activeTab === id;
+        return (
+          <button key={id} type="button" onClick={() => setActiveTab(id)} aria-current={active ? 'page' : undefined}
+            className="group flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[11px] text-white focus-visible:outline-white md:min-h-18 md:flex-none md:text-xs">
+            <span className={`grid h-8 w-12 place-items-center rounded-full transition-colors ${active ? 'bg-black' : 'group-hover:bg-black/25'}`}><Icon size={20} /></span>
+            <span className={`max-w-full truncate px-0.5 ${active ? 'font-semibold' : ''}`}>{label(id, t)}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
 }

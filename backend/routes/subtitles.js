@@ -15,6 +15,15 @@ function srtToVtt(srtText) {
     return vtt;
 }
 
+// Arabic subtitle files are often Windows-1256, not UTF-8. Decode as UTF-8 only when it is valid.
+function decodeSubtitle(buffer, lang) {
+    try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+    } catch {
+        return new TextDecoder(lang === 'ara' ? 'windows-1256' : 'windows-1252').decode(buffer);
+    }
+}
+
 // Convert uploaded or pasted SRT to WebVTT
 router.post('/convert', express.text({ limit: '10mb' }), (req, res) => {
     try {
@@ -88,10 +97,10 @@ router.get('/auto', async (req, res) => {
             // Decompress gzip
             let srtText = '';
             try {
-                srtText = zlib.gunzipSync(subRes.data).toString('utf-8');
+                srtText = decodeSubtitle(zlib.gunzipSync(subRes.data), cleanLang);
             } catch (gunzipErr) {
                 // If it wasn't compressed, use as string
-                srtText = subRes.data.toString('utf-8');
+                srtText = decodeSubtitle(subRes.data, cleanLang);
             }
 
             const vtt = srtToVtt(srtText);
