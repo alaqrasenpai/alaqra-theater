@@ -1,135 +1,60 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Star, ChevronRight, ChevronLeft } from 'lucide-react';
+import { useState } from 'react';
+import Poster from './Poster';
+import { typeLabel, hasRating, hasYear } from '../lib/labels';
 
-export default function FeaturedHero({ movies = [], onPlay, uiLang = 'ar', t }) {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const isRtl = uiLang === 'ar';
+function Facts({ item, t }) {
+  return (
+    <p className="flex flex-wrap gap-x-3 text-sm text-white/85">
+      <span>{typeLabel(item, t)}</span>
+      {hasYear(item) && <span>{item.year}</span>}
+      {hasRating(item) && <span dir="ltr" className="font-semibold text-white">{item.rating} / 10</span>}
+    </p>
+  );
+}
 
-    // Filter top high-rated titles with posters
-    const featuredList = movies
-        .filter(m => m && m.poster && m.title)
-        .slice(0, 5);
+/** A row of posters; picking one opens it like a curtain to show its details. */
+export default function FeaturedHero({ movies, onPlay, t }) {
+  const picks = movies.filter((m) => m.poster && m.summary).slice(0, 5);
+  const [open, setOpen] = useState(0);
+  if (!picks.length) return null;
 
-    useEffect(() => {
-        if (featuredList.length <= 1) return;
-        const timer = setInterval(() => {
-            setCurrentIndex(prev => (prev + 1) % featuredList.length);
-        }, 7000);
-        return () => clearInterval(timer);
-    }, [featuredList.length]);
-
-    if (featuredList.length === 0) return null;
-
-    const current = featuredList[currentIndex] || featuredList[0];
-
-    const handleNext = () => setCurrentIndex((currentIndex + 1) % featuredList.length);
-    const handlePrev = () => setCurrentIndex((currentIndex - 1 + featuredList.length) % featuredList.length);
-
-    return (
-        <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-[#111114] border border-white/10 shadow-2xl mb-4 sm:mb-6 select-none group">
-            {/* Background Backdrop Image with Deep Cinematic Gradients */}
-            <div className="relative w-full h-[340px] sm:h-[400px] md:h-[460px] overflow-hidden">
-                <img 
-                    key={current.id}
-                    src={current.poster} 
-                    alt={current.title}
-                    className="w-full h-full object-cover object-top filter brightness-[0.55] sm:brightness-[0.45] transition-all duration-1000 scale-105 group-hover:scale-100"
-                />
-
-                {/* Dark Vignette & Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/70 to-transparent" />
-                <div className={`absolute inset-0 bg-gradient-to-r ${isRtl ? 'from-[#09090b] via-[#09090b]/80 to-transparent' : 'from-transparent via-[#09090b]/80 to-[#09090b]'}`} />
-
-                {/* Content Overlay */}
-                <div className="absolute inset-0 p-4 sm:p-8 md:p-10 flex flex-col justify-end gap-2.5 sm:gap-3.5 max-w-2xl z-10">
-                    {/* Trending Pill */}
-                    <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-1 rounded-lg bg-red-600/95 text-white font-black text-[10px] sm:text-xs flex items-center gap-1 shadow-lg shadow-red-600/30">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                            {uiLang === 'ar' ? 'مميز الآن 🔥' : 'TRENDING NOW 🔥'}
-                        </span>
-
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold border backdrop-blur-md ${
-                            current.type === 'anime' ? 'bg-purple-900/50 text-purple-300 border-purple-500/30' :
-                            current.type === 'kdrama' ? 'bg-pink-900/50 text-pink-300 border-pink-500/30' :
-                            current.type === 'series' ? 'bg-emerald-900/50 text-emerald-300 border-emerald-500/30' :
-                            'bg-blue-900/50 text-blue-300 border-blue-500/30'
-                        }`}>
-                            {current.type === 'anime' ? (t?.animeBadge || 'أنمي') : current.type === 'kdrama' ? (t?.kdramaBadge || 'دراما كورية') : current.type === 'series' ? (t?.seriesBadge || 'مسلسل') : (t?.movieBadge || 'فيلم')}
-                        </span>
-
-                        {current.rating && current.rating !== 'N/A' && (
-                            <span className="bg-black/60 backdrop-blur-md text-amber-400 border border-amber-400/20 px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold flex items-center gap-1">
-                                <Star size={11} className="fill-amber-400" />
-                                {current.rating}
-                            </span>
-                        )}
-
-                        <span className="text-[11px] sm:text-xs text-gray-300 font-semibold">
-                            {current.year}
-                        </span>
-                    </div>
-
-                    {/* Big Bold Cinematic Title */}
-                    <h1 className="text-xl sm:text-3xl md:text-4xl font-black text-white leading-tight tracking-tight drop-shadow-lg line-clamp-2">
-                        {current.title}
-                    </h1>
-
-                    {/* Synopsis */}
-                    {current.summary && (
-                        <p className="text-xs sm:text-sm text-gray-300 line-clamp-2 leading-relaxed drop-shadow max-w-xl">
-                            {current.summary}
-                        </p>
-                    )}
-
-                    {/* Action Buttons: Big Watch Now */}
-                    <div className="flex items-center gap-2.5 pt-1 flex-wrap">
-                        <button
-                            onClick={() => onPlay(current)}
-                            className="flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-red-600/40 hover:shadow-red-600/60 transition-all duration-300 transform active:scale-95"
-                        >
-                            <Play size={18} className="fill-white" />
-                            <span>{uiLang === 'ar' ? 'تشغيل الآن' : 'Watch Now'}</span>
-                        </button>
-                    </div>
+  return (
+    <section aria-label={t.picks}>
+      {/* Desktop */}
+      <div className="hidden h-[30rem] gap-3 lg:flex">
+        {picks.map((m, i) => {
+          const active = i === open;
+          return (
+            <div key={m.id} className={`flex min-w-0 basis-0 overflow-hidden rounded-3xl transition-[flex-grow] duration-500 ease-out ${active ? 'grow-[7] bg-velvet' : 'grow'}`}>
+              <button type="button" aria-expanded={active} aria-label={m.title} onClick={() => (active ? onPlay(m) : setOpen(i))}
+                className={`group h-full overflow-hidden -outline-offset-4 ${active ? 'w-80 shrink-0' : 'w-full'}`}>
+                <Poster item={m} eager className={`h-full w-full transition duration-300 ${active ? '' : 'brightness-50 group-hover:brightness-90'}`} />
+              </button>
+              {active && (
+                <div className="flex min-w-0 flex-1 flex-col items-start justify-end gap-4 p-7">
+                  <h1 className="line-clamp-4 text-4xl leading-[1.15] text-balance break-words xl:text-5xl xl:leading-[1.1]" dir="auto">{m.title}</h1>
+                  <Facts item={m} t={t} />
+                  <p className="line-clamp-4 leading-relaxed text-white/90" dir="auto">{m.summary}</p>
+                  <button type="button" onClick={() => onPlay(m)} className="mt-1 min-h-12 rounded-full bg-black px-7 font-semibold transition-colors hover:bg-white hover:text-black focus-visible:outline-white">{t.details}</button>
                 </div>
-
-                {/* Slider Navigation Dots and Arrows */}
-                {featuredList.length > 1 && (
-                    <>
-                        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1.5 bg-black/50 backdrop-blur-md p-1 rounded-full border border-white/10">
-                            <button 
-                                onClick={isRtl ? handleNext : handlePrev}
-                                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
-                                aria-label="Previous"
-                            >
-                                {isRtl ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-                            </button>
-                            <button 
-                                onClick={isRtl ? handlePrev : handleNext}
-                                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
-                                aria-label="Next"
-                            >
-                                {isRtl ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
-                            </button>
-                        </div>
-
-                        {/* Bottom Dots Indicator */}
-                        <div className="absolute bottom-3 right-3 sm:right-8 z-20 flex items-center gap-1.5">
-                            {featuredList.map((_, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => setCurrentIndex(idx)}
-                                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                                        idx === currentIndex ? 'w-6 bg-red-600' : 'w-2 bg-white/30 hover:bg-white/50'
-                                    }`}
-                                    aria-label={`Slide ${idx + 1}`}
-                                />
-                            ))}
-                        </div>
-                    </>
-                )}
+              )}
             </div>
-        </div>
-    );
+          );
+        })}
+      </div>
+
+      {/* Phone and tablet */}
+      <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 no-scrollbar sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:hidden">
+        {picks.map((m) => (
+          <button key={m.id} type="button" onClick={() => onPlay(m)} className="flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl bg-velvet text-start sm:w-80">
+            <Poster item={m} eager className="aspect-[4/5] w-full object-top" />
+            <span className="flex flex-col gap-1.5 p-4">
+              <span className="truncate font-display text-2xl leading-tight" dir="auto">{m.title}</span>
+              <Facts item={m} t={t} />
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
 }
