@@ -90,7 +90,7 @@ export default function App() {
 
       <main className={`mx-auto w-full flex-1 overflow-x-clip px-4 sm:px-8 ${active ? 'max-w-7xl pt-2 pb-12' : 'max-w-[90rem] pt-2 pb-16'}`}>
         {active && !active.open ? (
-          <VideoPlayer movie={active} onBack={() => window.history.back()} allMovies={items} onPlayOtherMovie={openTitle} uiLang={uiLang} t={t} />
+          <VideoPlayer key={active.id} movie={active} onBack={() => window.history.back()} allMovies={items} onPlayOtherMovie={openTitle} uiLang={uiLang} t={t} />
         ) : active ? (
           <TitlePage key={active.id} movie={active} onBack={() => window.history.back()} related={items} onOpen={openTitle} uiLang={uiLang} t={t} />
         ) : loading ? (

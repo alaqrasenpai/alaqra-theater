@@ -8,9 +8,9 @@ export default function EpisodeList({ episodes, current, onPick, t }) {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4">
-        <h2 className="text-lg font-semibold">{t.episodes}</h2>
+        <h2 className="text-2xl leading-none">{t.episodes}</h2>
         {seasons.length > 1 && (
-          <select aria-label={t.season} value={season} onChange={(e) => setPicked(Number(e.target.value))} className="h-11 rounded-lg border border-line bg-panel px-3 text-sm">
+          <select aria-label={t.season} value={season} onChange={(e) => setPicked(Number(e.target.value))} className="h-11 rounded-full bg-panel px-4 text-sm">
             {seasons.map((s) => <option key={s} value={s}>{t.season} {s}</option>)}
           </select>
         )}
@@ -21,7 +21,7 @@ export default function EpisodeList({ episodes, current, onPick, t }) {
           return (
             <li key={e.id}>
               <button type="button" onClick={() => onPick(e)} aria-current={active || undefined}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-start ${active ? 'bg-raised font-semibold' : 'hover:bg-panel'}`}>
+                className={`flex min-h-12 w-full items-center gap-3 rounded-2xl px-3 py-2 text-start ${active ? 'bg-raised font-semibold' : 'hover:bg-panel'}`}>
                 <span className={`w-7 shrink-0 text-center font-display tabular-nums ${active ? 'text-marquee' : 'text-mute'}`}>{e.number}</span>
                 <span className="min-w-0 truncate text-sm" dir="auto">{e.name || `${t.episode} ${e.number}`}</span>
               </button>

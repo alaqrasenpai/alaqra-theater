@@ -2,7 +2,9 @@ import axios from 'axios';
 import { API_BASE } from '../services/api';
 
 const toVtt = (text) => {
-  const clean = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trim();
+  const clean = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+    // Styling codes some files carry; players would print them as text.
+    .replace(/\{\\[^}]*\}|<\/?font[^>]*>/gi, '').trim();
   const body = clean.startsWith('WEBVTT') ? clean : `WEBVTT\n\n${clean.replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2')}`;
   // Drop the promotional cues subtitle sites insert.
   return body.split(/\n{2,}/).filter((cue) => !/opensubtitles|osdb\.link/i.test(cue)).join('\n\n');

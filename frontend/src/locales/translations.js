@@ -1,6 +1,9 @@
 export const translations = {
     ar: {
         // Watch page and home rails
+        servers: 'السيرفرات', torrentShort: 'بث التورنت', fullscreen: 'ملء الشاشة', exitFullscreen: 'الخروج من ملء الشاشة', jpAudio: 'صوت ياباني', releases: 'إصدارات الأنمي', noTorrent: 'لا يوجد تورنت لهذا العمل.',
+        serverHint: 'مشغلات خارجية قد تعرض إعلانات. إذا لم يعمل أحدها جرّب غيره. تغيير الجودة من ترس الإعدادات داخل المشغل.',
+        subServerAsked: 'أرسلنا لغتك إلى السيرفر. إذا لم تظهر الترجمة، اخترها من قائمة CC داخل المشغل.', subServerOff: 'لم نطلب ترجمة من السيرفر. إذا ظهرت، أوقفها من قائمة CC داخل المشغل.', subServerMenu: 'هذا السيرفر لا يستقبل اللغة من موقعنا. اختر الترجمة من قائمة CC داخل المشغل، أو استخدم السيرفر 1.',
         home: 'الرئيسية', topRated: 'الأعلى تقييمًا', allGenres: 'كل الأنواع', genre: 'النوع', kdramaShort: 'كوري', continueWatching: 'تابع المشاهدة', openFilms: 'أفلام حرة جاهزة للتشغيل', showAll: 'عرض الكل', loadMore: 'عرض المزيد',
         play: 'تشغيل', details: 'شاهد الآن', picks: 'مختارات', close: 'إغلاق', cancel: 'إلغاء', closeSearch: 'إغلاق البحث', clearSearch: 'مسح البحث',
         sources: 'مصادر التشغيل', addSource: 'أضف رابطًا أو سيرفرًا', openFile: 'افتح ملفًا من جهازك', noSourceTitle: 'لا يوجد مصدر تشغيل لهذا العمل بعد',
@@ -88,6 +91,9 @@ export const translations = {
     },
     en: {
         // Watch page and home rails
+        servers: 'Servers', torrentShort: 'Torrent stream', fullscreen: 'Full screen', exitFullscreen: 'Exit full screen', jpAudio: 'Japanese audio', releases: 'Anime releases', noTorrent: 'No torrent is available for this title.',
+        serverHint: 'External players that may show ads. If one does not work, try another. Change quality from the gear icon inside the player.',
+        subServerAsked: 'We sent your language to the server. If subtitles do not appear, pick them from the CC menu inside the player.', subServerOff: 'We did not ask the server for subtitles. If they appear, turn them off from the CC menu inside the player.', subServerMenu: 'This server does not accept a language from our site. Pick subtitles from the CC menu inside the player, or use server 1.',
         home: 'Home', topRated: 'Top rated', allGenres: 'All genres', genre: 'Genre', kdramaShort: 'Korean', continueWatching: 'Continue watching', openFilms: 'Open films, ready to play', showAll: 'Show all', loadMore: 'Show more',
         play: 'Play', details: 'Watch now', picks: 'Picks', close: 'Close', cancel: 'Cancel', closeSearch: 'Close search', clearSearch: 'Clear search',
         sources: 'Playback sources', addSource: 'Add link or server', openFile: 'Open a file from this device', noSourceTitle: 'No playback source for this title yet',

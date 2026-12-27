@@ -150,7 +150,7 @@ export default function TitlePage({ movie, onBack, related, onOpen, uiLang, t })
 
         <aside className="flex flex-col gap-8">
           <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{t.sources}</h2>
+            <h2 className="text-2xl leading-none">{t.sources}</h2>
             {sources.map((s, i) => (
               <div key={s.id} className="flex gap-2">
                 <button type="button" onClick={() => pickSource(s.id)} aria-pressed={s === source} className={`${chip(s === source)} min-w-0 flex-1 truncate text-start`} dir="auto">{sourceName(s, i)}</button>
@@ -162,7 +162,7 @@ export default function TitlePage({ movie, onBack, related, onOpen, uiLang, t })
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{t.subtitles}</h2>
+            <h2 className="text-2xl leading-none">{t.subtitles}</h2>
             <div className="flex flex-wrap gap-2">
               {[['ara', t.arabic], ['eng', t.english], ['off', t.subOff]].map(([id, label]) => (
                 <button key={id} type="button" aria-pressed={subtitle.lang === id} onClick={() => subtitle.pick(id)} className={chip(subtitle.lang === id)}>{label}</button>
